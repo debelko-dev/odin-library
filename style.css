@@ -38,3 +38,18 @@ tr:nth-child(odd) td {
 caption {
   padding: 10px;
 }
+
+dialog > div {
+    display: flex;
+    flex-direction: column;
+}
+
+dialog label {
+    display: grid;
+    padding-bottom: 5px;
+    grid-template-columns: 1fr 3fr;
+}
+
+dialog button {
+    margin-bottom: 5px;
+}

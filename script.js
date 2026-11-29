@@ -35,24 +35,59 @@ function addLibraryToTable(library, table){
     }
 }
 
+function clearTable(table){
+    const childs = table.querySelectorAll('tr');
+    for (let child of childs){
+        table.removeChild(child);
+    }
+}
+
 const hobbit = new Book('The Hobbit', 'J.R.R. Tolkien', 295, false);
 
 const table = document.querySelector('tbody');
 
 addBookToLibrary(hobbit);
 
-
-
 addLibraryToTable(myLibrary, table);
 
+const dialog = document.querySelector('dialog');
+const showButton = document.querySelector('dialog + button');
+const cancelButton = document.querySelector('#cancel');
+const addButton = document.querySelector('#addbutton');
+
+showButton.addEventListener('click', () => {
+    dialog.showModal();
+})
+
+cancelButton.addEventListener('click', () => {
+    dialog.close();
+})
+
+addButton.addEventListener('click', () => {
+    
+    const title = document.querySelector('#title');
+    const author = document.querySelector('#author');
+    const pages = document.querySelector('#pages');
+    const read = document.querySelector('#read');
 
 
-console.log(table);
+    const newBook = new Book(title.value, author.value, pages.value, read.checked);
+    addBookToLibrary(newBook);
 
-console.log(hobbit.info());
+    title.value = '';
+    author.value = '';
+    pages.value = '';
+    read.checked = false;
+    dialog.close();
+    clearTable(table);
+    addLibraryToTable(myLibrary, table);
+
+})
 
 
+const xinput = document.querySelector('#example');
+const xbutton = document.querySelector('#example-button');
 
-
-
-console.log(myLibrary);
+xbutton.addEventListener('click', () => {
+    console.log(xinput.checked);
+})

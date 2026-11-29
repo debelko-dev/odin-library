@@ -82,8 +82,8 @@ cancelButton.addEventListener('click', () => {
     dialog.close();
 })
 
-addButton.addEventListener('click', () => {
-    
+addButton.addEventListener('click', (e) => {
+    e.preventDefault();
     const title = document.querySelector('#title');
     const author = document.querySelector('#author');
     const pages = document.querySelector('#pages');
@@ -101,36 +101,29 @@ addButton.addEventListener('click', () => {
     addLibraryToTable(myLibrary, table);
 })
 
-function deleteBook(e){
+function switchAndDeleteButton (e){
     let i = 0;
     for (let book of myLibrary){
         if (book.id === e.target.dataset.id && e.target.textContent === 'Delete'){
+            myLibrary.splice(i, 1);
+            clearTable(table);
+            addLibraryToTable(myLibrary, table);
             break;
-        }
-        i++;
-    }
-    myLibrary.splice(i, 1);
-    clearTable(table);
-    addLibraryToTable(myLibrary, table);
-}
-
-function switchStatus(e){
-    let i = 0;
-    for (let book of myLibrary){
-        if (book.id === e.target.dataset.id && (e.target.textContent === '✓' 
+        } else if (book.id === e.target.dataset.id && (e.target.textContent === '✓' 
                                              || e.target.textContent === '✕')){
+            myLibrary[i].switchRead();
+            clearTable(table);
+            addLibraryToTable(myLibrary, table);
             break;
         }
-        i++;
+        i++
     }
-    myLibrary[i].switchRead();
-    clearTable(table);
-    addLibraryToTable(myLibrary, table);
+
+
 }
 
-table.addEventListener('click', deleteBook);
 
-table.addEventListener('click', switchStatus);
+table.addEventListener('click', switchAndDeleteButton);
 
 Book.prototype.switchRead = function (){
     this.read = !this.read;

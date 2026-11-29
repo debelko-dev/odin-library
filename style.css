@@ -39,7 +39,7 @@ caption {
   padding: 10px;
 }
 
-dialog > div {
+dialog > form > div {
     display: flex;
     flex-direction: column;
 }

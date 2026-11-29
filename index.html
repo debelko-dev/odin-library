@@ -9,19 +9,19 @@
 </head>
 <body>
     <dialog>
-        <form action="">
+        <form>
             <div>
                 <label for="title">
-                    <span>Title</span>
-                    <input type="text" id="title">
+                    <span>Title*</span>
+                    <input type="text" id="title" required>
                 </label>
                 <label for="author">
-                    <span>Author</span>
-                    <input type="text" id="author">
+                    <span>Author*</span>
+                    <input type="text" id="author" required>
                 </label>
                 <label for="pages">
-                    <span>Pages</span>
-                    <input type="number" id="pages">
+                    <span>Pages*</span>
+                    <input type="number" id="pages" required>
                 </label>
                 <label for="read">
                     <span>Read</span>
@@ -40,9 +40,8 @@
                 <th>Author</th>
                 <th>Pages</th>
                 <th>Read</th>
-                <th>ID</th>
+                <th>Have read?</th>
                 <th>Delete</th>
-                <th>Already read?</th>
             </tr>
         </thead>
         <tbody>

@@ -19,24 +19,20 @@ function addBookToLibrary(book) {
 
 function addLibraryToTable(library, table){
     for (let book of library) {
+        const properties = [
+            book.title,
+            book.author,
+            book.pages,
+            book.read
+        ]
         const line = document.createElement('tr');
-        for (let data in book){
-            if (typeof book[data] === 'function'){
-                break;
-            }
+        for (let data of properties){
 
             const tableData = document.createElement('td');
-            tableData.textContent = book[data];
+            tableData.textContent = data;
             line.appendChild(tableData);
         }
 
-        const td = document.createElement('td');
-        const deleteButton = document.createElement('button');
-        deleteButton.classList.add('delete');
-        deleteButton.dataset.id = book.id;
-        deleteButton.textContent = 'Delete';
-        td.appendChild(deleteButton);
-        line.appendChild(td);
         const isReadTd = document.createElement('td');
         const isReadButton = document.createElement('button');
         if(book.read === false){
@@ -47,6 +43,14 @@ function addLibraryToTable(library, table){
         isReadButton.dataset.id = book.id;
         isReadTd.appendChild(isReadButton);
         line.appendChild(isReadTd);
+        
+        const td = document.createElement('td');
+        const deleteButton = document.createElement('button');
+        deleteButton.classList.add('delete');
+        deleteButton.dataset.id = book.id;
+        deleteButton.textContent = 'Delete';
+        td.appendChild(deleteButton);
+        line.appendChild(td);
         
         
 
@@ -72,17 +76,18 @@ addLibraryToTable(myLibrary, table);
 const dialog = document.querySelector('dialog');
 const showButton = document.querySelector('dialog + button');
 const cancelButton = document.querySelector('#cancel');
-const addButton = document.querySelector('#addbutton');
+const form = document.querySelector('form');
 
 showButton.addEventListener('click', () => {
     dialog.showModal();
 })
 
-cancelButton.addEventListener('click', () => {
+cancelButton.addEventListener('click', (e) => {
+    e.preventDefault();
     dialog.close();
 })
 
-addButton.addEventListener('click', (e) => {
+form.addEventListener('submit', (e) => {
     e.preventDefault();
     const title = document.querySelector('#title');
     const author = document.querySelector('#author');

@@ -22,8 +22,7 @@ function addLibraryToTable(library, table){
         const properties = [
             book.title,
             book.author,
-            book.pages,
-            book.read
+            book.pages
         ]
         const line = document.createElement('tr');
         for (let data of properties){
@@ -36,9 +35,9 @@ function addLibraryToTable(library, table){
         const isReadTd = document.createElement('td');
         const isReadButton = document.createElement('button');
         if(book.read === false){
-            isReadButton.textContent = '✓';
+            isReadButton.textContent = 'Not read';
         } else {
-            isReadButton.textContent = '✕';
+            isReadButton.textContent = 'Read';
         }
         isReadButton.dataset.id = book.id;
         isReadTd.appendChild(isReadButton);
@@ -114,8 +113,8 @@ function switchAndDeleteButton (e){
             clearTable(table);
             addLibraryToTable(myLibrary, table);
             break;
-        } else if (book.id === e.target.dataset.id && (e.target.textContent === '✓' 
-                                             || e.target.textContent === '✕')){
+        } else if (book.id === e.target.dataset.id && (e.target.textContent === 'Read' 
+                                             || e.target.textContent === 'Not read')){
             myLibrary[i].switchRead();
             clearTable(table);
             addLibraryToTable(myLibrary, table);

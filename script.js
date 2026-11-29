@@ -11,14 +11,13 @@ function Book(title, author, pages, read) {
         let read = this.read ? 'read.' : 'not read yet.';
         return `ID: ${this.id}. ${this.title} by ${this.author}, ${this.pages} pages, ${read}`;
     }
-    
 }
 
 function addBookToLibrary(book) {
     myLibrary.push(book);
 }
 
-function addLibraryToTable(library, table){    
+function addLibraryToTable(library, table){
     for (let book of library) {
         const line = document.createElement('tr');
         for (let data in book){
@@ -31,6 +30,26 @@ function addLibraryToTable(library, table){
             line.appendChild(tableData);
         }
 
+        const td = document.createElement('td');
+        const deleteButton = document.createElement('button');
+        deleteButton.classList.add('delete');
+        deleteButton.dataset.id = book.id;
+        deleteButton.textContent = 'Delete';
+        td.appendChild(deleteButton);
+        line.appendChild(td);
+        const isReadTd = document.createElement('td');
+        const isReadButton = document.createElement('button');
+        if(book.read === false){
+            isReadButton.textContent = '✓';
+        } else {
+            isReadButton.textContent = '✕';
+        }
+        isReadButton.dataset.id = book.id;
+        isReadTd.appendChild(isReadButton);
+        line.appendChild(isReadTd);
+        
+        
+
         table.appendChild(line);
     }
 }
@@ -42,7 +61,7 @@ function clearTable(table){
     }
 }
 
-const hobbit = new Book('The Hobbit', 'J.R.R. Tolkien', 295, false);
+const hobbit = new Book('The Hobbit', 'J.R.R. Tolkien', 295, true);
 
 const table = document.querySelector('tbody');
 
@@ -70,7 +89,6 @@ addButton.addEventListener('click', () => {
     const pages = document.querySelector('#pages');
     const read = document.querySelector('#read');
 
-
     const newBook = new Book(title.value, author.value, pages.value, read.checked);
     addBookToLibrary(newBook);
 
@@ -81,13 +99,42 @@ addButton.addEventListener('click', () => {
     dialog.close();
     clearTable(table);
     addLibraryToTable(myLibrary, table);
-
 })
 
+function deleteBook(e){
+    let i = 0;
+    for (let book of myLibrary){
+        if (book.id === e.target.dataset.id && e.target.textContent === 'Delete'){
+            break;
+        }
+        i++;
+    }
+    myLibrary.splice(i, 1);
+    clearTable(table);
+    addLibraryToTable(myLibrary, table);
+}
 
-const xinput = document.querySelector('#example');
-const xbutton = document.querySelector('#example-button');
+function switchStatus(e){
+    let i = 0;
+    for (let book of myLibrary){
+        if (book.id === e.target.dataset.id && (e.target.textContent === '✓' 
+                                             || e.target.textContent === '✕')){
+            break;
+        }
+        i++;
+    }
+    myLibrary[i].switchRead();
+    clearTable(table);
+    addLibraryToTable(myLibrary, table);
+}
 
-xbutton.addEventListener('click', () => {
-    console.log(xinput.checked);
-})
+table.addEventListener('click', deleteBook);
+
+table.addEventListener('click', switchStatus);
+
+Book.prototype.switchRead = function (){
+    this.read = !this.read;
+}
+
+
+
